@@ -1,0 +1,76 @@
+.toy-card{
+    width: 255px ;
+}
+
+.card-wrapper{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.card-content{
+    margin-top: 10px;
+
+}
+
+.search-wrapper{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+mat-form-field{
+    width: 193px;
+}
+
+mat-label{
+     color: #5585b5;
+     font-weight: bolder;
+}
+
+mat-option{
+    color: #5585b5;
+     font-weight: bolder;
+}
+
+.text{
+  color: #5585b5 !important;
+}
+
+
+mat-card-title{
+    color: #5585b5;
+}
+
+strong{
+    color: #5585b5;
+}
+
+mat-card-subtitle{
+    color: #5585b5;
+}
+
+p{
+    color: #5585b5;
+}
+
+mat-card-actions a{
+    color: #5585b5;
+    font-weight: bolder;
+
+}
+
+mat-card-actions button{
+    color: #5585b5;
+    font-weight: bolder;
+
+    
+}
+
+
+::ng-deep .mat-mdc-select-value-text {
+  color: #5585b5;
+  font-weight: bold;
+}

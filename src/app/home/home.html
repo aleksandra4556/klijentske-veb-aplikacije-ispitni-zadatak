@@ -1,0 +1,122 @@
+@if(toys().length> 0){
+
+<div class="search-wrapper">
+
+    <mat-form-field>
+        <mat-label>Naziv</mat-label>
+        <input matInput [ngModel]="searchName()" (ngModelChange)="searchName.set($event)">
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Opis</mat-label>
+        <input matInput [ngModel]="searchDesc()" (ngModelChange)="searchDesc.set($event)">
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Tip</mat-label>
+        <mat-select [ngModel]="selectedType()" (ngModelChange)="selectedType.set($event)">
+            <mat-option class="type" value="">Svi tipovi</mat-option>
+            @for (type of uniqueTypes(); track type) {
+            <mat-option [value]="type">{{type}}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Uzrast</mat-label>
+        <mat-select [ngModel]="selectedAge()" (ngModelChange)="selectedAge.set($event)">
+            <mat-option class="type" value="">Svi uzrasti</mat-option>
+            @for (age of uniqueAges(); track age) {
+            <mat-option [value]="age">{{age}}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Ciljna grupa</mat-label>
+        <mat-select [ngModel]="selectedTarget()" (ngModelChange)="selectedTarget.set($event)">
+
+            @for (target of uniqueTargets(); track target) {
+            <mat-option [value]="target">{{target}}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Datum proizvodnje</mat-label>
+        <mat-select [ngModel]="selectedDate()" (ngModelChange)="selectedDate.set($event)">
+            <mat-option class="type" value="">Svi datumi</mat-option>
+            @for (date of uniqueDates(); track date) {
+            <mat-option [value]="date">{{date}}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Cena (RSD)</mat-label>
+        <input matInput type="number" [ngModel]="maxPrice()" (ngModelChange)="maxPrice.set($event ? $event : null)">
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Ocene korisnika</mat-label>
+        <mat-select [ngModel]="minRating()" (ngModelChange)="minRating.set($event)">
+
+            <mat-option [value]="1">1+ ⭐</mat-option>
+            <mat-option [value]="2">2+ ⭐</mat-option>
+            <mat-option [value]="3">3+ ⭐</mat-option>
+            <mat-option [value]="4">4+ ⭐</mat-option>
+            <mat-option [value]="5">5 ⭐</mat-option>
+        </mat-select>
+    </mat-form-field>
+
+
+</div>
+
+
+<div class="card-wrapper">
+    @for(t of filteredToys(); track $index){
+    <mat-card class="toy-card" appearance="outlined">
+        <img mat-card-image [src]="'https://toy.pequla.com' + t.imageUrl" [alt]="t.name">
+        <mat-card-content class="card-content">
+            <mat-card-title>
+                <strong>{{t?.name}}</strong>
+            </mat-card-title>
+            <mat-card-subtitle>{{t?.description}}</mat-card-subtitle>
+            <mat-card-subtitle>
+                Uzrast:{{t!.ageGroup.name}} godina
+            </mat-card-subtitle>
+            <mat-card-subtitle><strong>Cena: {{t?.price}} RSD</strong></mat-card-subtitle>
+
+
+            <div>
+                <strong>Recenzije:</strong>
+                @if(t.reviews && t.reviews.length > 0) {
+                <div style="color: #ff9800;">
+                    <mat-icon style="vertical-align: middle;">star</mat-icon>
+                    {{ getAverageRating(t.reviews) }} / 5
+                </div>
+                } @else {
+                <p style="font-size: 12px; color: #999;">Nema recenzija za ovu igračku.</p>
+                }
+            </div>
+
+        </mat-card-content>
+        <mat-card-actions>
+            <a [routerLink]="`/details/${t.toyId}`" matButton>
+                <mat-icon fontIcon="more" />Detalji
+            </a>
+            @if(service.getActiveUser()){
+            <button matButton (click)="orderToy(t)">
+                <mat-icon fontIcon="shopping_cart" /> Poruči
+            </button>
+            }
+        </mat-card-actions>
+
+    </mat-card>
+    }
+
+</div>
+}
+@else{
+<app-loading></app-loading>
+}

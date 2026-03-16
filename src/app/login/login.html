@@ -1,0 +1,24 @@
+<mat-card class="login-card">
+    <mat-card-content>
+        <h1>Prijavljivanje</h1>
+       <div>
+         <mat-form-field>
+            <mat-label>Email</mat-label>
+            <input matInput type="email" [(ngModel)] = "email"> 
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Lozinka</mat-label>
+            <input matInput type="password" [(ngModel)] = "password">
+        </mat-form-field>
+       </div>
+    </mat-card-content>
+    <mat-card-actions>
+        <button type="button" matButton (click)="doLogin()">
+            <mat-icon fontIcon="login"/> Posalji</button>
+             <a routerLink="/signup" matButton>
+                <mat-icon fontIcon="person"/> Registruj se
+             </a>
+    </mat-card-actions>
+    
+</mat-card>

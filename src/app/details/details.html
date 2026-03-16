@@ -1,0 +1,70 @@
+@if(toy()){
+<div class="details-wrapper">
+    <mat-card class="details-card">
+        <mat-card-content>
+            <img [src]="utils.getImageUrl(toy())" [alt]="toy()?.name" class="details-img">
+        </mat-card-content>
+
+    </mat-card>
+    <mat-card class="details-card">
+        <mat-card-content>
+            
+            <ul>
+                <li>
+                    <h3> {{toy()?.name}}</h3>
+                </li>
+                <li>
+                   {{toy()?.description}}
+                </li>
+                <li class="toy-item"> <mat-icon fontIcon="toys"/> {{toy()?.type?.name}}</li>
+                 <li class="toy-item"> <mat-icon fontIcon="text_snippet"/>{{toy()?.type?.description}}</li>
+                <li class="toy-item"> <mat-icon fontIcon="person"/>Uzrast: {{toy()?.ageGroup?.name}} godina</li>
+                <li class="toy-item"> <mat-icon fontIcon="text_snippet"/>Opis uzrasta: {{toy()?.ageGroup?.description}}</li>
+                <li class="toy-item"> <mat-icon fontIcon="sell"/>Cena {{toy()?.price}} RSD</li>
+                <li class="toy-item"> <mat-icon fontIcon="face"/>Ciljna grupa: {{toy()?.targetGroup}} </li>
+                 <li class="toy-item"> <mat-icon fontIcon="date_range"/>Datum proizvodnje {{utils.formatDate(toy()?.productionDate)}}</li>
+
+            </ul>
+
+            <mat-card-actions>
+                @if(toy()){
+    <button matButton (click)="orderToy(toy()!)" class="button">
+        <mat-icon fontIcon="shopping_cart" /> Poruči
+    </button>
+}
+        </mat-card-actions>
+
+<div class="reviews-section">
+    <h4>Recenzije:</h4>
+    
+    @for (rev of toy()?.reviews; track $index) {
+        <div>
+            <div class="rating">
+                <strong>{{ rev.user }}</strong> 
+                <span style="color: #ffd700;">
+                    @for (star of [1,2,3,4,5]; track star) {
+                        <mat-icon class="text">
+                            {{ star <= rev.rating ? 'star' : 'star_border' }}
+                        </mat-icon>
+                    }
+                </span>
+                <span>({{ rev.rating }}/5)</span>
+            </div>
+            <p class="comment">
+                "{{ rev.comment }}"
+            </p>
+        </div>
+    } @empty {
+        <p style="color: #999;">Nema ostavljenih recenzija za ovu igračku.</p>
+    }
+</div>
+
+            
+        </mat-card-content>
+            
+    </mat-card>
+</div>
+
+}@else {
+    <app-loading></app-loading>
+}

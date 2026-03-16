@@ -1,0 +1,24 @@
+.signup-card{
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20px;
+}
+
+mat-form-field{
+    width: 100%;
+}
+
+h1{
+    color:  #5585b5;
+}
+
+mat-label{
+    color:  #5585b5;
+    font-weight: 500;
+}
+
+mat-option{
+    color: #5585b5;
+    font-weight: bold;
+}

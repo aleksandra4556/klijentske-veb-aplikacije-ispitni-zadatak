@@ -1,0 +1,72 @@
+
+<div class="cart-wrapper">
+  <h1><mat-icon>shopping_cart</mat-icon> Moja Korpa </h1>
+
+  @if(activeUser && activeUser.orders && activeUser.orders.length > 0) {
+    <div class="cart-grid">
+      @for(order of activeUser.orders; track $index) {
+        <mat-card class="cart-card">
+          <div class="container">
+            
+            <div class="cart-img">
+              <img [src]="'https://toy.pequla.com' + order.imageUrl">
+              
+              <div>
+                <h3 style="margin: 0;">{{ order.name }}</h3>
+                <p>Opis: {{ order.description }}</p>
+                <p>Tip: {{ order.type.name }}</p>
+                 <p>Uzrast: {{ order.ageGroup.name }} god.</p>
+                 <p>Ciljna grupa: {{ order.targetGroup }}</p>
+                 <p >Datum proizvodnje: {{ order.productionDate}}</p>
+                <p class="price">{{order.price}} RSD</p>
+
+                
+                
+                <div class="order-status" [style.background-color]="getStatusColor(order.status)">
+                  {{ order.status || 'rezervisano' }}
+                </div>
+              </div>
+            </div>
+
+            <div class="status">
+              @if(order.status === 'rezervisano' || !order.status) {
+                <div class="update">
+                  <button mat-icon-button (click)="updateQuantity($index, -1)"><mat-icon>remove</mat-icon></button>
+                  <span>{{ order.quantity || 1 }}</span>
+                  <button mat-icon-button (click)="updateQuantity($index, 1)"><mat-icon>add</mat-icon></button>
+                </div>
+                <button mat-stroked-button (click)="simulateArrival($index)">Pristiglo</button>
+              }
+
+              
+
+              @if(order.status === 'pristiglo') {
+                <button mat-flat-button color="accent" style="margin-right: 10px;" (click)="submitReview($index)">Oceni</button>
+                <button mat-icon-button color="warn" (click)="removeOrder($index)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+
+              }
+
+
+            </div>
+
+          </div>
+        </mat-card>
+      }
+
+      <div class="pay">
+        <h2>Ukupno za uplatu: <span class="cost">{{ getTotalPrice() }} RSD</span></h2>
+        <button mat-flat-button color="primary" (click)="checkout()" style="padding: 0 30px;">
+    <mat-icon>payment</mat-icon> Plati sve
+  </button>
+      </div>
+    </div>
+  } @else {
+    <mat-card class="cart">
+      <mat-icon class="shopping_basket">shopping_basket</mat-icon>
+      <p class="message">Vaša korpa je prazna.</p>
+      <button mat-raised-button color="primary" routerLink="/">Kreni u kupovinu</button>
+    </mat-card>
+  }
+</div>

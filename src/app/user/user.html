@@ -1,0 +1,59 @@
+@if(favouriteToy().length > 0){
+<mat-card class="user-card">
+  <mat-card-content>
+    <h1>Nalog korisnika</h1>
+
+    <mat-form-field class="full-witdh">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" [(ngModel)]="activeUser!.email" disabled>
+    </mat-form-field>
+
+    <mat-form-field class="full-witdh">
+      <mat-label>Lozinka</mat-label>
+      <input matInput type="password" [(ngModel)]="activeUser!.password" disabled>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Ime</mat-label>
+      <input matInput type="text" [(ngModel)]="activeUser!.name">
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Prezime</mat-label>
+      <input matInput type="text" [(ngModel)]="activeUser!.lastName">
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Adresa</mat-label>
+      <input matInput type="text" [(ngModel)]="activeUser!.addres">
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Telefon</mat-label>
+      <input matInput type="tel" [(ngModel)]="activeUser!.phone">
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Omiljena igracka</mat-label>
+      <mat-select [(ngModel)]="activeUser!.favouriteToy" name="igracka">
+        @for (toy of favouriteToy(); track toy.toyId) {
+        <mat-option [value]="toy.name">{{toy.name}}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </mat-card-content>
+  <mat-card-actions>
+    <button type="button" matButton (click)="udpateUser()">
+      <mat-icon fontIcon="save" /> Sacuvaj promene</button>
+
+    <button type="button" matButton (click)="showPasswordDialog() ">
+      <mat-icon fontIcon="password" />Promeni lozinku</button>
+  </mat-card-actions>
+
+
+
+</mat-card>
+}@else{
+<app-loading></app-loading>
+}
+

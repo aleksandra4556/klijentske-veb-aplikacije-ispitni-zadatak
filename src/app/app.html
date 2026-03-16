@@ -1,0 +1,44 @@
+<div class="main">
+<mat-toolbar>
+     <img class="logo" src="/logo.jpg"/>
+    <span class="title">Dečiji Univerzum</span>
+    <span class="spacer"></span>
+    <a routerLink="/" matButton>
+        <mat-icon fontIcon="home"/>
+        Početna</a>
+
+        @if(service.getActiveUser()){
+             <a routerLink="/user" matButton>
+        <mat-icon fontIcon="account_circle"/>
+        Nalog</a>
+
+         <a routerLink="/details/:toyId/cart" matButton>
+        <mat-icon fontIcon="shopping_cart"/>
+        Korpa</a>
+
+        <button matButton (click)="doLogout()">
+             <mat-icon fontIcon="logout"/>Odjavljivanje
+        </button>
+
+        }@else{
+             <a routerLink="/login" matButton>
+        <mat-icon fontIcon="login"/>
+        Prijava</a>
+        }
+        
+
+</mat-toolbar>
+
+
+<div class="wrapper">
+<router-outlet />
+</div>
+
+
+<footer class="app-footer">
+  <div class="footer-content">
+    <p>&copy; 2026 Dečiji Univerzum. Sva prava zadržana.</p>
+  </div>
+</footer>
+
+</div>
